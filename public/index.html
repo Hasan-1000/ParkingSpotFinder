@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Parking Spot Finder</title>
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet CSS (for map) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <button onclick="toggleDarkMode()" class="dark-toggle">
+            🌙 Dark Mode
+        </button>
+
+        <h1>Parking Spot Finder</h1>
+        <p class="subtitle">Find and share available parking spots near you.</p>
+
+        <!-- 🗺️ Map -->
+        <div id="map"></div>
+
+        <p class="map-help">Click on the map to select the parking spot location.</p>
+
+
+        <div class="filter-box">
+            <button onclick="filterSpots('all')">All</button>
+            <button onclick="filterSpots('available')">Available</button>
+            <button onclick="filterSpots('taken')">Taken</button>
+            <button onclick="useMyLocation()">Use My Location</button>
+        </div>
+
+        <input type="text" id="searchInput" placeholder="Search by location..." oninput="searchSpots()"
+            class="search-bar" />
+
+
+
+        <!-- Add Spot Form -->
+        <div class="form-box">
+            <h2>Add Parking Spot</h2>
+
+            <input type="text" id="location" placeholder="Location">
+            <input type="text" id="description" placeholder="Description">
+
+            <!-- New inputs for map -->
+            <input type="number" id="latitude" placeholder="Latitude (e.g. 39.7392)">
+            <input type="number" id="longitude" placeholder="Longitude (e.g. -104.9903)">
+
+            <button onclick="addSpot()">Post Spot</button>
+        </div>
+
+        <!-- Spots List -->
+        <h2>Available Parking Spots</h2>
+        <div id="spotsList"></div>
+
+    </div>
+
+    <!-- Leaflet JS (MUST come before app.js) -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- Your JS -->
+    <script src="app.js"></script>
+
+</body>
+
+</html>

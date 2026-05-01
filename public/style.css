@@ -1,0 +1,270 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    color: #1f2937;
+    background: linear-gradient(135deg, #2563eb, #14b8a6);
+    min-height: 100vh;
+}
+
+/* CONTAINER */
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+/* HEADER */
+h1 {
+    text-align: center;
+    font-size: 52px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #e0f2fe;
+    font-size: 20px;
+    margin-bottom: 40px;
+}
+
+/* FORM */
+.form-box {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    margin-bottom: 45px;
+}
+
+.form-box h2,
+.container>h2 {
+    font-size: 30px;
+}
+
+.container>h2 {
+    color: white;
+}
+
+/* INPUTS */
+input {
+    width: 100%;
+    padding: 16px;
+    margin: 12px 0;
+    border: 2px solid #d1d5db;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* BUTTONS */
+button {
+    padding: 13px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 12px;
+    font-weight: bold;
+    margin-right: 8px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* FILTER BUTTONS */
+.filter-box {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.filter-box button {
+    background: white;
+    color: #2563eb;
+    border: 2px solid white;
+}
+
+.filter-box button:hover {
+    background: #e0f2fe;
+}
+
+/* MAP */
+#map {
+    width: 100%;
+    height: 400px;
+    border-radius: 20px;
+    margin-bottom: 35px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.map-help {
+    color: white;
+    text-align: center;
+    margin-top: -20px;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+/* GRID */
+#spotsList {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+/* CARDS */
+.spot-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    border-left: 8px solid #2563eb;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.spot-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+}
+
+.spot-card h3 {
+    font-size: 24px;
+    margin-top: 0;
+}
+
+/* STATUS */
+.available {
+    color: #16a34a;
+    font-weight: bold;
+    background: #dcfce7;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.taken {
+    color: #dc2626;
+    font-weight: bold;
+    background: #fee2e2;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+/* BUTTON COLORS INSIDE CARD */
+.spot-card button:first-of-type {
+    background: #14b8a6;
+}
+
+.spot-card button:first-of-type:hover {
+    background: #0f766e;
+}
+
+.spot-card button:last-of-type {
+    background: #ef4444;
+}
+
+.spot-card button:last-of-type:hover {
+    background: #b91c1c;
+}
+
+/* TIMESTAMP */
+.timestamp {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: -8px;
+}
+
+/* FRESHNESS COLORS */
+.spot-card.fresh {
+    border-left: 8px solid #22c55e;
+}
+
+.spot-card.medium {
+    border-left: 8px solid #f59e0b;
+}
+
+.spot-card.old {
+    border-left: 8px solid #ef4444;
+}
+
+/* RESPONSIVE */
+@media (max-width: 750px) {
+    h1 {
+        font-size: 38px;
+    }
+
+    #spotsList {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* DARK MODE */
+body.dark {
+    background: linear-gradient(135deg, #0f172a, #020617);
+    color: #e5e7eb;
+}
+
+body.dark .form-box,
+body.dark .spot-card {
+    background: #111827;
+    color: #e5e7eb;
+}
+
+body.dark input {
+    background: #1f2937;
+    color: white;
+    border: 2px solid #374151;
+}
+
+body.dark input::placeholder {
+    color: #9ca3af;
+}
+
+body.dark .container>h2,
+body.dark .subtitle {
+    color: #cbd5f5;
+}
+
+body.dark button {
+    background: #3b82f6;
+}
+
+body.dark .filter-box button {
+    background: #1f2937;
+    color: white;
+    border: 1px solid #374151;
+}
+
+/* Toggle button styling */
+.dark-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: white;
+    color: black;
+    border-radius: 10px;
+}
+
+body.dark .dark-toggle {
+    background: #1f2937;
+    color: white;
+}
+
+.search-bar {
+    margin-bottom: 25px;
+    background: white;
+}
